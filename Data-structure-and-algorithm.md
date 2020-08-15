@@ -1,5 +1,5 @@
 ## Problems Index
-[[Number of Good Pairs|#number-of-good-pairs]]
+[[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
 
 ### Number of Good Pairs
 

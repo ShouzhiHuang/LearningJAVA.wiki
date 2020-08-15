@@ -1,5 +1,9 @@
-## Problems Index
+# Problem Categories
+[[Array|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Array]]
+
+## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
+
 
 ### Number of Good Pairs
 

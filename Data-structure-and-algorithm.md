@@ -1,5 +1,5 @@
 ## Problems Index
-[Number of Good Pairs]
+[[Number of Good Pairs| ]]
 
 ### Number of Good Pairs
 

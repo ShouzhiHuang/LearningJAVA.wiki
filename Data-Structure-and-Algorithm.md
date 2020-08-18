@@ -1,21 +1,22 @@
 **_This page will obtain all the problems which I think have some classic technics in the solution._**
 
 # Problem Categories
-[[Array|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Array]]
+[[Array|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#array]]
 
-[[Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Linked-list]]
+[[Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#linked-list]]
 
 ## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
 
 [[Jewels and Stones|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#jewels-and-stones]]
 
-[[How Many Numbers Are Smaller Than the Current Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#how-many-numbers-are-smaller-than-the-current-number]]
+[[How Many Numbers Are Smaller Than the Current Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/data-structure-and-algorithm#how-many-numbers-are-smaller-than-the-current-number]]
 
 ## Linked List
 [[Middle of the Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#middle-of-the-linked-list]]
 
 ### Number of Good Pairs
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
 Given an array of integers nums.
 
@@ -37,6 +38,7 @@ Return the number of good pairs.
 ```
 
 ### Jewels and Stones
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
 You're given strings J representing the types of stones that are jewels, and S representing the stones you have.  Each character in S is a type of stone you have.  You want to know how many of the stones you have are also jewels.
 
@@ -60,6 +62,7 @@ The letters in J are guaranteed distinct, and all characters in J and S are lett
 ```
 
 ### How Many Numbers Are Smaller Than the Current Number
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
 Given the array nums, for each nums[i] find out how many numbers in the array are smaller than it. That is, for each nums[i] you have to count the number of valid j's such that j != i and nums[j] < nums[i].
 
@@ -92,6 +95,7 @@ Return the answer in an array.
 ```
 
 ### Middle of the Linked List
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
 Given a non-empty, singly linked list with head node head, return a middle node of linked list.
 

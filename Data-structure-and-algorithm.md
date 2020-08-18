@@ -6,6 +6,8 @@
 
 [[Jewels and Stones|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#jewels-and-stones]]
 
+[[How Many Numbers Are Smaller Than the Current Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#how-many-numbers-are-smaller-than-the-current-number]]
+
 ### Number of Good Pairs
 
 Given an array of integers nums.
@@ -47,5 +49,37 @@ The letters in J are guaranteed distinct, and all characters in J and S are lett
             ans += count[c];
         }
         return ans;
+    }
+```
+
+### How Many Numbers Are Smaller Than the Current Number
+
+Given the array nums, for each nums[i] find out how many numbers in the array are smaller than it. That is, for each nums[i] you have to count the number of valid j's such that j != i and nums[j] < nums[i].
+
+Return the answer in an array.
+
+```
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        //since the containts is 0<=nums[i]<=100 so we can use a int array to do sorting 
+        int [] dict = new int[101];
+        //first loop do sorting
+        for(int i : nums) {
+            dict[i]++;
+        }
+        //second loop calculate how many elements less than current element
+        for(int i = 1; i < dict.length; i++) {
+            dict[i] += dict[i-1];
+        }
+        
+        for(int i = 0; i < nums.length; i++) {
+            //to avoid additional comparation we can intiate dict size to 102.
+            if(nums[i] == 0){
+                nums[i] = 0;
+            }
+            else{
+                nums[i] = dict[nums[i] - 1];
+            }
+        }
+        return nums;
     }
 ```

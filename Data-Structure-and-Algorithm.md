@@ -1,7 +1,9 @@
-**_This page will obtain all the problems which I think have some classic technic in the solution._**
+**_This page will obtain all the problems which I think have some classic technics in the solution._**
 
 # Problem Categories
 [[Array|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Array]]
+
+[[Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Linked-list]]
 
 ## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
@@ -9,6 +11,9 @@
 [[Jewels and Stones|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#jewels-and-stones]]
 
 [[How Many Numbers Are Smaller Than the Current Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#how-many-numbers-are-smaller-than-the-current-number]]
+
+## Linked List
+[[Middle of the Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#middle-of-the-linked-list]]
 
 ### Number of Good Pairs
 
@@ -83,5 +88,35 @@ Return the answer in an array.
             }
         }
         return nums;
+    }
+```
+
+### Middle of the Linked List
+
+Given a non-empty, singly linked list with head node head, return a middle node of linked list.
+
+If there are two middle nodes, return the second middle node.
+
+```
+    public ListNode middleNode(ListNode head) {
+        //get rid of conner case.
+        if(head.next == null) return head;
+        
+        //to avoid unnecessary code add dummy head to the linkedlist.
+        ListNode dummyHead = new ListNode(-1, head);
+        
+        ListNode ptr1 = dummyHead;
+        ListNode ptr2 = dummyHead;
+        
+        ListNode tmpPtr = null;
+        while(ptr2 != null) {
+            ptr1 = ptr1.next;
+            ptr2 = ptr2.next;
+            
+            if(ptr2 == null) break;
+            ptr2 = ptr2.next;
+        }
+        
+        return ptr1;
     }
 ```

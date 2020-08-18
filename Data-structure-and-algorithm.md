@@ -1,4 +1,4 @@
-###This page will obtain all the problems which I think have some classic technic in the solution.
+**_This page will obtain all the problems which I think have some classic technic in the solution._**
 
 # Problem Categories
 [[Array|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Array]]

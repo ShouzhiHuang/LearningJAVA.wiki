@@ -14,6 +14,8 @@
 
 [[How Many Numbers Are Smaller Than the Current Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/data-structure-and-algorithm#how-many-numbers-are-smaller-than-the-current-number]]
 
+[[Move Zero|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#move-zero]]
+
 ## Linked List
 [[Middle of the Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#middle-of-the-linked-list]]
 
@@ -147,5 +149,24 @@ Your algorithm should have a linear runtime complexity. Could you implement it w
             ans ^= i;
         }
         return ans;
+    }
+```
+
+### Move Zero
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
+
+Given an array nums, write a function to move all 0's to the end of it while maintaining the relative order of the non-zero elements.
+
+```
+    public void moveZeroes(int[] nums) {
+        int index = 0;
+        for(int i: nums){
+            if(i != 0) nums[index++] = i;
+        }
+        if(index < nums.length){
+            for(int i = index; i < nums.length; i++){
+                nums[i] = 0;
+            }
+        }
     }
 ```

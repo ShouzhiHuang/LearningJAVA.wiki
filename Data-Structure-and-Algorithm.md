@@ -5,6 +5,8 @@
 
 [[Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#linked-list]]
 
+[[Math|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#math]]
+
 ## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
 
@@ -14,6 +16,9 @@
 
 ## Linked List
 [[Middle of the Linked List|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#middle-of-the-linked-list]]
+
+## Math
+[[Single Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#single-number]]
 
 ### Number of Good Pairs
 [[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
@@ -108,7 +113,7 @@ If there are two middle nodes, return the second middle node.
         
         //to avoid unnecessary code add dummy head to the linkedlist.
         ListNode dummyHead = new ListNode(-1, head);
-        
+        //two pointers
         ListNode ptr1 = dummyHead;
         ListNode ptr2 = dummyHead;
         
@@ -122,5 +127,25 @@ If there are two middle nodes, return the second middle node.
         }
         
         return ptr1;
+    }
+```
+
+### Single Number
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
+
+Given a non-empty array of integers, every element appears twice except for one. Find that single one.
+
+Note:
+
+Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?
+
+```
+    public int singleNumber(int[] nums) {
+        int ans = 0;
+        for(int i: nums) {
+            //XOR
+            ans ^= i;
+        }
+        return ans;
     }
 ```

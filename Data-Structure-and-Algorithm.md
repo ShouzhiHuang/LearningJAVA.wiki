@@ -22,6 +22,8 @@
 ## Math
 [[Single Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#single-number]]
 
+[[Happy Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#happy-number]]
+
 ### Number of Good Pairs
 [[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
@@ -113,7 +115,7 @@ If there are two middle nodes, return the second middle node.
         //get rid of conner case.
         if(head.next == null) return head;
         
-        //to avoid unnecessary code add dummy head to the linkedlist.
+        //to avoid unnecessary code add dummy head to the linked list.
         ListNode dummyHead = new ListNode(-1, head);
         //two pointers
         ListNode ptr1 = dummyHead;
@@ -168,5 +170,42 @@ Given an array nums, write a function to move all 0's to the end of it while mai
                 nums[i] = 0;
             }
         }
+    }
+```
+
+### Happy Number
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
+
+Write an algorithm to determine if a number n is "happy".
+
+A happy number is a number defined by the following process: Starting with any positive integer, replace the number by the sum of the squares of its digits, and repeat the process until the number equals 1 (where it will stay), or it loops endlessly in a cycle which does not include 1. Those numbers for which this process ends in 1 are happy numbers.
+
+Return True if n is a happy number, and False if not.
+
+```
+    public boolean isHappy(int n) {
+        if(n == 1) return true;
+        
+        int fast = n, slow = n;
+        
+        do{
+            slow = getSum(slow);
+            fast = getSum(getSum(fast));
+        }while(fast != slow);
+        
+        //if it's a happy number then the fast will be waiting at 1 
+        //if it's not happy then there is a loop so the slow and fast will not meet at 1
+        //there have some graph concept
+        return slow == 1 ? true : false;
+    }
+    
+    public int getSum(int n) {
+        int sum = 0, num = 0;
+        while(n > 0) {
+            num = n % 10;
+            sum += num*num;
+            n = n/10;
+        }
+        return sum;
     }
 ```

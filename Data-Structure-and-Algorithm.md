@@ -7,6 +7,8 @@
 
 [[Math|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#math]]
 
+[[Binary Tree|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#binary-tree]]
+
 ## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
 
@@ -23,6 +25,9 @@
 [[Single Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#single-number]]
 
 [[Happy Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#happy-number]]
+
+## Binary Tree
+[[Diameter of Binary Tree|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#diameter-of-binary-tree]]
 
 ### Number of Good Pairs
 [[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
@@ -207,5 +212,30 @@ Return True if n is a happy number, and False if not.
             n = n/10;
         }
         return sum;
+    }
+```
+
+### Diameter of Binary Tree
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
+
+Given a binary tree, you need to compute the length of the diameter of the tree. The diameter of a binary tree is the length of the longest path between any two nodes in a tree. This path may or may not pass through the root.
+
+```
+    int maxDiameter;
+    
+    public int diameterOfBinaryTree(TreeNode root) {
+        getDepth(root);
+        return maxDiameter;
+    }
+    
+    int getDepth(TreeNode node) {
+        if(node == null) return 0;
+        int rightDepth = getDepth(node.right);
+        int leftDepth = getDepth(node.left);
+        int tempDiameter = rightDepth + leftDepth;
+        
+        maxDiameter = maxDiameter < tempDiameter ? tempDiameter : maxDiameter;
+        
+        return 1 + (rightDepth > leftDepth ? rightDepth : leftDepth);
     }
 ```

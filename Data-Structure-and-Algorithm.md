@@ -249,9 +249,12 @@ Given a binary tree, you need to compute the length of the diameter of the tree.
 
 Given two strings S and T, return if they are equal when both are typed into empty text editors. # means a backspace character.
 Note that after backspacing an empty text, the text will continue empty.
-Input: S = "a##c", T = "#a#c"
-Output: true
-Explanation: Both S and T become "c".
+Example:
+```
+    Input: S = "a##c", T = "#a#c"
+    Output: true
+    Explanation: Both S and T become "c".
+```
 
 ```
     public boolean backspaceCompare(String S, String T) {

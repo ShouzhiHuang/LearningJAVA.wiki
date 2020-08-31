@@ -257,6 +257,7 @@ Example:
 ```
 
 ```
+    //O(n) time complexity O(1) space complexity solution. We can also use stack to solve it but the space complexity will be O(n).
     public boolean backspaceCompare(String S, String T) {
         int indexS = S.length() - 1;
         int indexT = T.length() - 1;

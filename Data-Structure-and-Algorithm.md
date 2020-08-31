@@ -9,6 +9,8 @@
 
 [[Binary Tree|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#binary-tree]]
 
+[[Two Pointer|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#two-pointer]]
+
 ## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
 
@@ -28,6 +30,9 @@
 
 ## Binary Tree
 [[Diameter of Binary Tree|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#diameter-of-binary-tree]]
+
+## Two Pointer
+[[Backspace String Compare|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#backspace-string-compare]]
 
 ### Number of Good Pairs
 [[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
@@ -237,5 +242,46 @@ Given a binary tree, you need to compute the length of the diameter of the tree.
         maxDiameter = maxDiameter < tempDiameter ? tempDiameter : maxDiameter;
         
         return 1 + (rightDepth > leftDepth ? rightDepth : leftDepth);
+    }
+```
+
+### Backspace String Compare
+
+Given two strings S and T, return if they are equal when both are typed into empty text editors. # means a backspace character.
+Note that after backspacing an empty text, the text will continue empty.
+Input: S = "a##c", T = "#a#c"
+Output: true
+Explanation: Both S and T become "c".
+
+```
+    public boolean backspaceCompare(String S, String T) {
+        int indexS = S.length() - 1;
+        int indexT = T.length() - 1;
+        
+        do{
+            indexS = updateIndex(S, indexS);
+            indexT = updateIndex(T, indexT);
+            if(indexS < 0 || indexT < 0) break;
+            if(S.charAt(indexS) != T.charAt(indexT)) return false;
+            indexS--; indexT--;
+        }while(indexS > -1 && indexT > -1);
+        
+        if(indexS < 0) return updateIndex(T,indexT) == -1;
+        
+        if(indexT < 0) return updateIndex(S,indexS) == -1;
+        
+        return true;
+    }
+    
+    private int updateIndex(String str, int index) {
+        if(index < 0) return -1;
+        int count = 0;
+        while(index > -1){
+            if(str.charAt(index) == '#') count++;
+            else if(count > 0 && str.charAt(index) != '#') count--;
+            else if(count == 0 && str.charAt(index) != '#') return index;
+            index--;
+        }
+        return index;
     }
 ```

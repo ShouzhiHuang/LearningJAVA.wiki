@@ -251,6 +251,7 @@ Given a binary tree, you need to compute the length of the diameter of the tree.
 ```
 
 ### Backspace String Compare
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
 Given two strings S and T, return if they are equal when both are typed into empty text editors. # means a backspace character.
 Note that after backspacing an empty text, the text will continue empty.
@@ -297,6 +298,7 @@ Example:
 ```
 
 ### Largest Time for Given Digits
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
 
 Given an array of 4 digits, return the largest 24 hour time that can be made.
 

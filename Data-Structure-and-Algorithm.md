@@ -11,6 +11,8 @@
 
 [[Two Pointer|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#two-pointer]]
 
+[[Recursion|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#recursion]]
+
 ## Array
 [[Number of Good Pairs|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#number-of-good-pairs]]
 
@@ -33,6 +35,9 @@
 
 ## Two Pointer
 [[Backspace String Compare|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#backspace-string-compare]]
+
+## Recursion
+[[Largest Time for Given Digits|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#largest-time-for-given-digits]]
 
 ### Number of Good Pairs
 [[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
@@ -288,5 +293,49 @@ Example:
             index--;
         }
         return index;
+    }
+```
+
+### Largest Time for Given Digits
+
+Given an array of 4 digits, return the largest 24 hour time that can be made.
+
+The smallest 24 hour time is 00:00, and the largest is 23:59.  Starting from 00:00, a time is larger if more time has elapsed since midnight.
+
+Return the answer as a string of length 5.  If no valid time can be made, return an empty string.
+
+```
+    private int maxTime = -1;
+    
+    public String largestTimeFromDigits(int[] A) {
+        permutation(A, 0);
+        if(maxTime == -1) return "";
+        
+        else return String.format("%02d:%02d", maxTime/60, maxTime%60);
+    }
+    private void permutation(int [] array, int k) {
+        if(k == array.length - 1) {
+            buildTime(array);
+            return;
+        }
+        else {
+            for(int i = k; i < array.length; i++) {
+                swap(array, i, k);
+                permutation(array, k+1);
+                swap(array, i, k);
+            }
+        }
+    }
+    private void buildTime(int[] array){
+        int hours = array[0]*10 + array[1];
+        int mins = array[2]*10 + array[3];
+        if(hours < 24 && mins < 60) { 
+            maxTime = Math.max(maxTime, hours*60 + mins);
+        }
+    }
+    private void swap(int[] array, int x, int y) {
+        int temp = array[x];
+        array[x] = array[y];
+        array[y] = temp;
     }
 ```

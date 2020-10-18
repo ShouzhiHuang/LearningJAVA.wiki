@@ -29,11 +29,12 @@
 
 ## Math
 [[Single Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#single-number]]
-
 [[Happy Number|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#happy-number]]
 
 ## Binary Tree
 [[Diameter of Binary Tree|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#diameter-of-binary-tree]]
+
+[[Construct Binary Tree from Preorder and Inorder Traversal|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#Construct-binary-tree-from-preorder-and-inorder-traversal]]
 
 ## Two Pointer
 [[Backspace String Compare|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#backspace-string-compare]]
@@ -345,4 +346,54 @@ Return the answer as a string of length 5.  If no valid time can be made, return
         array[x] = array[y];
         array[y] = temp;
     }
+```
+
+### Construct Binary Tree from Preorder and Inorder Traversal
+[[back to top|https://github.com/ShouzhiHuang/LearningJAVA/wiki/Data-structure-and-algorithm#problem-categories]]
+
+Given preorder and inorder traversal of a tree, construct the binary tree.
+
+Note:
+You may assume that duplicates do not exist in the tree.
+
+For example, given
+
+preorder = [3,9,20,15,7]
+inorder = [9,3,15,20,7]
+Return the following binary tree:
+
+    3
+   / \
+  9  20
+    /  \
+   15   7
+
+
+```
+    HashMap<Integer,Integer> inorderIndexMap = new HashMap<>();
+    int preorderIndex = 0;
+    
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        for(int i = 0; i < inorder.length; i++) {
+            inorderIndexMap.put(inorder[i],i);
+        }
+        
+        return buildTreeHelper(0, inorder.length-1, preorder);
+    }
+    
+    private TreeNode buildTreeHelper(int start, int end, int[] preorder) {
+        
+        if(start > end) return null;
+        //build root node from first element of given preorder array
+        TreeNode root = new TreeNode(preorder[preorderIndex]);
+        int pivot = inorderIndexMap.get(preorder[preorderIndex]);
+        
+        preorderIndex ++;
+
+        root.left = buildTreeHelper(start, pivot-1, preorder);
+        
+        root.right = buildTreeHelper(pivot+1, end, preorder);
+        
+        return root;
+    } 
 ```
